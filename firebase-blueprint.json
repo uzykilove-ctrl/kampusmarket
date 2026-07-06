@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered students, sellers, and administrators of KampusMarket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "name": { "type": "string", "description": "Full name of student" },
+        "email": { "type": "string", "format": "email", "description": "Official academic email address" },
+        "nim": { "type": "string", "description": "12-digit student identification number" },
+        "major": { "type": "string", "description": "Academic major within JTIK" },
+        "batch": { "type": "string", "description": "Academic enrollment batch year" },
+        "avatar": { "type": "string", "description": "Profile picture URL" },
+        "role": { "type": "string", "enum": ["student", "seller", "admin"], "description": "Access control role" },
+        "rating": { "type": "number", "description": "Average review rating" },
+        "reviewsCount": { "type": "number", "description": "Total count of reviews received" },
+        "isVerified": { "type": "boolean", "description": "Whether the Student ID (NIM) has been verified" },
+        "balance": { "type": "number", "description": "Virtual balance for simulated transactions" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "name", "email", "nim", "major", "batch", "role", "isVerified", "balance", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Item listings, rentals, or service postings offered by students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["barang", "sewa", "jasa"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "rentPeriod": { "type": "string", "enum": ["hari", "minggu"] },
+        "image": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerAvatar": { "type": "string" },
+        "status": { "type": "string", "enum": ["tersedia", "disewa", "terjual", "habis"] },
+        "location": { "type": "string" },
+        "tags": { "type": "array" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "qualityRating": { "type": "number" },
+        "responseRating": { "type": "number" },
+        "honestyRating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "description", "category", "price", "image", "ownerId", "ownerName", "ownerAvatar", "status", "location", "tags", "rating", "reviewsCount", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Simulated orders, rentals, or service bookings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "productImage": { "type": "string" },
+        "productType": { "type": "string", "enum": ["barang", "sewa", "jasa"] },
+        "price": { "type": "number" },
+        "total": { "type": "number" },
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "diproses", "selesai", "dibatal"] },
+        "rentStartDate": { "type": "string" },
+        "rentEndDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "ratingDone": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productTitle", "productImage", "productType", "price", "total", "buyerId", "buyerName", "sellerId", "sellerName", "status", "ratingDone", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Ratings and feedback provided for successful COD transactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "reviewerAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "ratingOverall": { "type": "number" },
+        "ratingQuality": { "type": "number" },
+        "ratingResponse": { "type": "number" },
+        "ratingHonesty": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "transactionId", "reviewerId", "reviewerName", "reviewerAvatar", "text", "ratingOverall", "ratingQuality", "ratingResponse", "ratingHonesty", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Conversation thread between a buyer and seller regarding a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "buyerAvatar": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerAvatar": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "productPrice": { "type": "number" },
+        "productType": { "type": "string", "enum": ["barang", "sewa", "jasa"] },
+        "productImage": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerId", "buyerName", "buyerAvatar", "sellerId", "sellerName", "sellerAvatar", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a chat room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "text", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time alerts for chats, orders, and rental updates",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["chat", "order", "rent", "system"] },
+        "link": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and account settings"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Lapak listings for sales, rentals, and services"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Simulated purchase and rental agreements"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Ratings and feedback for transactions"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Active product negotiations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual chat logs"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Real-time notifications log for each student"
+    }
+  }
+}

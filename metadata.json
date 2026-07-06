@@ -1,0 +1,6 @@
+{
+  "name": "KampusMarket",
+  "description": "Tempat Mahasiswa Jual, Beli, dan Berkarya - Platform marketplace khusus mahasiswa JTIK untuk barang, sewa alat, dan jasa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
