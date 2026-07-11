@@ -52,10 +52,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         stiffness: 260, 
         damping: 20 
       }}
-      className="group bg-white dark:bg-zinc-900 border border-slate-150 dark:border-zinc-800 rounded-3xl p-4 flex flex-col relative hover:border-orange-200 dark:hover:border-orange-500/30 transition-colors duration-300 cursor-pointer"
+      className="group bg-bg-secondary border border-border-color-light rounded-3xl p-4 flex flex-col relative hover:border-orange-200 dark:hover:border-orange-500/30 transition-colors duration-300 cursor-pointer"
     >
       {/* Product Image and Overlay badges */}
-      <div className="relative aspect-square w-full rounded-2xl mb-3 overflow-hidden bg-slate-100 dark:bg-zinc-800 shrink-0">
+      <div className="relative aspect-square w-full rounded-2xl mb-3 overflow-hidden bg-bg-tertiary shrink-0">
         <img 
           src={product.image} 
           alt={product.title} 
@@ -82,17 +82,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         {/* Type Badges */}
         <div className="absolute top-2 right-2">
           {product.type === 'barang' && (
-            <span className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400 shadow-sm">
+            <span className="bg-bg-secondary/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400 shadow-sm">
               BARANG
             </span>
           )}
           {product.type === 'sewa' && (
-            <span className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 shadow-sm">
+            <span className="bg-bg-secondary/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 shadow-sm">
               SEWA
             </span>
           )}
           {product.type === 'jasa' && (
-            <span className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shadow-sm">
+            <span className="bg-bg-secondary/95 backdrop-blur px-2 py-1 rounded-lg text-[9px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 shadow-sm">
               JASA
             </span>
           )}
@@ -125,11 +125,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
 
       {/* Product Information */}
       <div className="flex-1 flex flex-col">
-        <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-1 block">
+        <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1 block">
           {product.category}
         </span>
         
-        <h4 className="text-sm font-bold text-slate-800 dark:text-zinc-100 group-hover:text-orange-500 transition-colors line-clamp-1 leading-snug">
+        <h4 className="text-sm font-bold text-text-primary group-hover:text-orange-500 transition-colors line-clamp-1 leading-snug">
           {product.title}
         </h4>
 
@@ -138,26 +138,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           {product.tags.slice(0, 2).map((tag) => (
             <span 
               key={tag} 
-              className="text-[9px] font-semibold bg-slate-50 dark:bg-zinc-800/60 text-slate-500 dark:text-zinc-400 px-2 py-0.5 rounded-md border border-slate-100/50 dark:border-zinc-800/30"
+              className="text-[9px] font-semibold bg-bg-tertiary text-text-secondary px-2 py-0.5 rounded-md border border-border-color-light"
             >
               #{tag}
             </span>
           ))}
           {product.tags.length > 2 && (
-            <span className="text-[9px] font-bold text-slate-400 dark:text-zinc-500 self-center">
+            <span className="text-[9px] font-bold text-text-muted self-center">
               +{product.tags.length - 2}
             </span>
           )}
         </div>
 
         {/* Price & Rent period if sewa */}
-        <div className="mt-auto pt-2.5 border-t border-slate-100 dark:border-zinc-800/50 flex items-center justify-between">
+        <div className="mt-auto pt-2.5 border-t border-border-color-light flex items-center justify-between">
           <div>
             <span className="text-sm font-extrabold text-orange-600 dark:text-orange-500">
               {formatPrice(product.price)}
             </span>
             {product.type === 'sewa' && product.rentPeriod && (
-              <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-semibold lowercase">
+              <span className="text-[10px] text-text-muted font-semibold lowercase">
                 /{product.rentPeriod}
               </span>
             )}
@@ -173,19 +173,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         </div>
 
         {/* Footer info: Location & Owner */}
-        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-100 dark:border-zinc-800/30">
+        <div className="flex items-center justify-between mt-2.5 pt-2 border-t border-border-color-light">
           <div className="flex items-center space-x-1.5 min-w-0">
             <img 
               src={product.ownerAvatar} 
               alt={product.ownerName} 
               className="w-4 h-4 rounded-full object-cover border border-slate-200" 
             />
-            <span className="text-[9px] text-slate-500 dark:text-zinc-400 font-semibold truncate max-w-[70px]">
+            <span className="text-[9px] text-text-secondary font-semibold truncate max-w-[70px]">
               {product.ownerName}
             </span>
           </div>
 
-          <div className="flex items-center space-x-0.5 text-slate-400 dark:text-zinc-500 min-w-0">
+          <div className="flex items-center space-x-0.5 text-text-muted min-w-0">
             <MapPin className="w-2.5 h-2.5 shrink-0" />
             <span className="text-[9px] font-semibold truncate max-w-[70px]">
               {product.location}

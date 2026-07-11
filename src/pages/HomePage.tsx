@@ -19,7 +19,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ searchQuery, setSearchQuery }) => {
-  const { products } = useMarket();
+  const { products, getOrCreateChat, setActiveChatId } = useMarket();
 
   // Active filters and views
   const [selectedType, setSelectedType] = useState<ProductType | 'semua'>('semua');
@@ -374,8 +374,12 @@ export const HomePage: React.FC<HomePageProps> = ({ searchQuery, setSearchQuery 
       {/* PRODUCT DETAIL OVERLAY MODAL */}
       {selectedProduct && (
         <ProductDetailModal
-          productId={selectedProduct.id}
+          product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
+          onOpenChat={(productId) => {
+            const chatId = getOrCreateChat(productId);
+            setActiveChatId(chatId);
+          }}
         />
       )}
 
