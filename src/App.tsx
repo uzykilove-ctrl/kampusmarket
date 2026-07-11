@@ -87,7 +87,7 @@ function AppContent() {
   }
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-300 bg-slate-50/40 dark:bg-zinc-950 pb-20 md:pb-6 ${darkMode ? 'dark text-zinc-100' : 'text-slate-800'}`}>
+    <div className={`min-h-screen font-sans transition-colors duration-300 bg-bg-primary text-text-primary pb-20 md:pb-6 ${darkMode ? 'dark' : ''}`}>
       
       {/* 1. Global Notification Toast Center */}
       <Notification />
@@ -128,7 +128,7 @@ function AppContent() {
           currentUser ? (
             <SellerDashboard />
           ) : (
-            <div className="text-center py-24 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-850 rounded-3xl max-w-lg mx-auto space-y-4">
+            <div className="text-center py-24 bg-bg-secondary border border-border-color-light rounded-3xl max-w-lg mx-auto space-y-4">
               <h3 className="font-heading font-black text-sm text-slate-800 dark:text-zinc-200 uppercase tracking-wider">Silakan Masuk Akun</h3>
               <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-xs mx-auto">
                 Anda wajib masuk menggunakan NIM & email akademis JTIK terdaftar untuk dapat menawarkan barang bekas atau mempublikasikan jasa.
@@ -144,7 +144,7 @@ function AppContent() {
           currentUser?.role === 'admin' ? (
             <AdminPanel />
           ) : (
-            <div className="text-center py-24 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-850 rounded-3xl max-w-lg mx-auto space-y-3">
+            <div className="text-center py-24 bg-bg-secondary border border-border-color-light rounded-3xl max-w-lg mx-auto space-y-3">
               <h3 className="font-heading font-black text-sm text-red-500 uppercase tracking-wider">Akses Terbatas Administrator</h3>
               <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-xs mx-auto leading-relaxed">
                 Halaman ini dilindungi oleh kredensial tim moderator JTIK. Gunakan fitur Sandbox di menu Saya/Profil untuk beralih ke peran 'admin'.
@@ -172,7 +172,7 @@ function AppContent() {
       {showLoginModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs" onClick={() => setShowLoginModal(false)} />
-          <div className="bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 p-6 rounded-3xl w-full max-w-sm relative z-10 shadow-2xl space-y-4">
+          <div className="bg-bg-secondary border border-border-color-light p-6 rounded-3xl w-full max-w-sm relative z-10 shadow-2xl space-y-4">
             <div className="flex justify-between items-center pb-2 border-b border-slate-50 dark:border-zinc-800">
               <h4 className="font-heading font-extrabold text-sm text-slate-800 dark:text-zinc-100 uppercase tracking-wider">Simulasi Login Mahasiswa</h4>
               <button onClick={() => setShowLoginModal(false)} className="p-1 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-full text-slate-400 cursor-pointer"><X className="w-4 h-4" /></button>
@@ -187,7 +187,7 @@ function AppContent() {
                 <button
                   key={u.id}
                   onClick={() => handleLoginSubmit(u.email)}
-                  className="w-full flex items-center space-x-3 p-2.5 bg-slate-50 dark:bg-zinc-950/60 hover:bg-orange-500/10 dark:hover:bg-orange-950/20 hover:border-orange-500/30 border border-slate-100 dark:border-zinc-850 rounded-xl text-left transition-all cursor-pointer"
+                  className="w-full flex items-center space-x-3 p-2.5 bg-bg-tertiary hover:bg-orange-500/10 dark:hover:bg-orange-950/20 hover:border-orange-500/30 border border-border-color-light rounded-xl text-left transition-all cursor-pointer"
                 >
                   <img src={u.avatar} alt={u.name} className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0" />
                   <div className="min-w-0">
@@ -207,7 +207,7 @@ function AppContent() {
           <div className="absolute inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs" onClick={() => setShowRegModal(false)} />
           <form 
             onSubmit={handleRegisterSubmit}
-            className="bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 p-6 rounded-3xl w-full max-w-md relative z-10 shadow-2xl space-y-4"
+            className="bg-bg-secondary border border-border-color-light p-6 rounded-3xl w-full max-w-md relative z-10 shadow-2xl space-y-4"
           >
             <div className="flex justify-between items-center pb-2 border-b border-slate-50 dark:border-zinc-800">
               <h4 className="font-heading font-extrabold text-sm text-slate-800 dark:text-zinc-100 uppercase tracking-wider">Registrasi Mahasiswa Baru</h4>
@@ -223,7 +223,7 @@ function AppContent() {
                   placeholder="Contoh: Muhammad Fajrin"
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
-                  className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-semibold"
+                  className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-semibold"
                 />
               </div>
 
@@ -236,7 +236,7 @@ function AppContent() {
                     placeholder="fajrin@mhs.jtik.ac.id"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
-                    className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-semibold"
+                    className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-semibold"
                   />
                 </div>
                 <div>
@@ -248,7 +248,7 @@ function AppContent() {
                     placeholder="220209501041"
                     value={regNim}
                     onChange={(e) => setRegNim(e.target.value)}
-                    className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-semibold font-mono"
+                    className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-semibold font-mono"
                   />
                 </div>
               </div>
@@ -259,7 +259,7 @@ function AppContent() {
                   <select
                     value={regMajor}
                     onChange={(e) => setRegMajor(e.target.value)}
-                    className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-bold"
+                    className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-bold"
                   >
                     {MAJORS_JTIK.map(m => (
                       <option key={m} value={m}>{m}</option>
@@ -271,7 +271,7 @@ function AppContent() {
                   <select
                     value={regBatch}
                     onChange={(e) => setRegBatch(e.target.value)}
-                    className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-bold"
+                    className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-bold"
                   >
                     {['2025', '2024', '2023', '2022', '2021'].map(yr => (
                       <option key={yr} value={yr}>{yr}</option>
@@ -288,7 +288,7 @@ function AppContent() {
                   placeholder="Masukkan password akun baru"
                   value={regPassword}
                   onChange={(e) => setRegPassword(e.target.value)}
-                  className="w-full text-xs p-3 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-850 rounded-xl focus:outline-none focus:bg-white text-slate-800 dark:text-zinc-100 font-semibold"
+                  className="w-full text-xs p-3 bg-bg-tertiary border border-border-color-light rounded-xl focus:outline-none focus:bg-bg-secondary text-text-primary font-semibold"
                 />
               </div>
             </div>

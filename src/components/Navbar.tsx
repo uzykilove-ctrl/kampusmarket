@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const unreadNotifs = notifications.filter(n => n.userId === currentUser?.id && !n.isRead);
 
   return (
-    <nav className="sticky top-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-250 dark:border-zinc-800/80 shadow-xs px-6 py-3.5 md:py-4 transition-colors duration-300">
+    <nav className="sticky top-0 z-30 bg-bg-secondary/95 backdrop-blur-md border-b border-border-color-light shadow-xs px-6 py-3.5 md:py-4 transition-colors duration-300">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         
         {/* Brand Logo */}
@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center text-white shadow-md shadow-orange-500/10 group-hover:scale-105 transition-transform duration-300">
             <GraduationCap className="w-6 h-6" />
           </div>
-          <span className="font-heading font-black text-xl text-slate-950 dark:text-white tracking-tight">
+          <span className="font-heading font-black text-xl text-text-primary tracking-tight">
             Kampus<span className="text-orange-500">Market</span>
           </span>
         </div>
@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
               currentView === 'landing'
                 ? 'bg-orange-500/10 text-orange-500'
-                : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800'
+                : 'text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             Dashboard & Onboarding
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
               currentView === 'home'
                 ? 'bg-orange-500/10 text-orange-500'
-                : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800'
+                : 'text-text-secondary hover:bg-bg-tertiary'
             }`}
           >
             Etalase Kampus
@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Global Instant Search Bar */}
         <div className="hidden md:flex items-center flex-1 max-w-md relative">
-          <span className="absolute left-3.5 text-slate-400 dark:text-zinc-500">
+          <span className="absolute left-3.5 text-text-muted">
             <Search className="w-4 h-4" />
           </span>
           <input
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               setSearchQuery(e.target.value);
               if (currentView !== 'home') onNavigate('home');
             }}
-            className="w-full bg-slate-100 dark:bg-zinc-950/60 py-2 pl-10 pr-4 text-sm border-none rounded-full focus:ring-2 focus:ring-orange-500/20 text-slate-800 dark:text-zinc-100 transition-all outline-none"
+            className="w-full bg-bg-tertiary py-2 pl-10 pr-4 text-sm border-none rounded-full focus:ring-2 focus:ring-orange-500/20 text-text-primary transition-all outline-none"
           />
         </div>
 
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`p-2.5 rounded-xl border border-transparent transition-all cursor-pointer ${
               currentView === 'landing' 
                 ? 'bg-orange-500/10 text-orange-500 border-orange-500/20' 
-                : 'hover:bg-slate-50 dark:hover:bg-zinc-800/80 text-slate-500 dark:text-zinc-400'
+                : 'hover:bg-bg-tertiary text-text-secondary'
             }`}
             title="Statistik & Onboarding"
           >
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={`p-2.5 rounded-xl border border-transparent transition-all cursor-pointer ${
               currentView === 'faq' 
                 ? 'bg-orange-500/10 text-orange-500 border-orange-500/20' 
-                : 'hover:bg-slate-50 dark:hover:bg-zinc-800/80 text-slate-500 dark:text-zinc-400'
+                : 'hover:bg-bg-tertiary text-text-secondary'
             }`}
             title="Panduan & FAQ"
           >
@@ -129,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Toggle Theme */}
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800/80 text-slate-500 dark:text-zinc-400 transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl hover:bg-bg-tertiary text-text-secondary transition-colors cursor-pointer"
             title="Ubah Tema"
           >
             {darkMode ? <Sun className="w-4.5 h-4.5" /> : <Moon className="w-4.5 h-4.5" />}
@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {currentUser && (
             <button
               onClick={onOpenChat}
-              className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800/80 text-slate-500 dark:text-zinc-400 relative transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl hover:bg-bg-tertiary text-text-secondary relative transition-colors cursor-pointer"
               title="Kotak Pesan"
             >
               <MessageSquare className="w-4.5 h-4.5" />
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setShowNotifDrop(!showNotifDrop);
                   setShowUserDrop(false);
                 }}
-                className={`p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800/80 text-slate-500 dark:text-zinc-400 relative transition-colors cursor-pointer ${
+                className={`p-2.5 rounded-xl hover:bg-bg-tertiary text-text-secondary relative transition-colors cursor-pointer ${
                   showNotifDrop ? 'bg-orange-500/10 text-orange-500 border border-orange-500/10' : ''
                 }`}
                 title="Notifikasi"
@@ -171,10 +171,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {showNotifDrop && (
-                <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-white dark:bg-zinc-900 border border-slate-150 dark:border-zinc-800 rounded-2xl shadow-xl z-50 p-2 space-y-1">
+                <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-bg-secondary border border-border-color-light rounded-2xl shadow-xl z-50 p-2 space-y-1">
                   {/* Dropdown Header */}
-                  <div className="px-3.5 py-2 border-b border-slate-100 dark:border-zinc-850 flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
+                  <div className="px-3.5 py-2 border-b border-border-color-light flex items-center justify-between">
+                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
                       Notifikasi ({unreadNotifs.length} Baru)
                     </span>
                     <div className="flex space-x-2">
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </div>
 
                   {/* Dropdown Content */}
-                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-50 dark:divide-zinc-850/30">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-border-color-light">
                     {notifications.filter(n => n.userId === currentUser.id).length === 0 ? (
                       <div className="text-center py-8">
                         <Bell className="w-8 h-8 text-slate-300 mx-auto opacity-30 mb-1" />
@@ -212,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               // We can also close dropdown or route accordingly
                               setShowNotifDrop(false);
                             }}
-                            className={`p-3 text-left transition-colors flex items-start space-x-2.5 cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-800/50 ${
+                            className={`p-3 text-left transition-colors flex items-start space-x-2.5 cursor-pointer hover:bg-bg-tertiary ${
                               !notif.isRead ? 'bg-orange-500/[0.02] font-semibold' : ''
                             }`}
                           >
@@ -224,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-start justify-between">
-                                <h5 className={`text-[11px] leading-tight text-slate-800 dark:text-zinc-200 ${
+                                <h5 className={`text-[11px] leading-tight text-text-primary ${
                                   !notif.isRead ? 'font-black' : 'font-semibold'
                                 }`}>
                                   {notif.title}
@@ -233,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                   <span className="w-1.5 h-1.5 bg-orange-500 rounded-full shrink-0 ml-1 mt-1" />
                                 )}
                               </div>
-                              <p className="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 leading-relaxed break-words">
+                              <p className="text-[10px] text-text-secondary mt-0.5 leading-relaxed break-words">
                                 {notif.message}
                               </p>
                               <span className="text-[8px] text-slate-400 dark:text-zinc-500 block mt-1 font-semibold">
@@ -254,8 +254,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {currentUser ? (
             <div className="relative flex items-center gap-3">
               <div className="text-right hidden sm:block select-none">
-                <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 leading-tight">{currentUser.name}</p>
-                <p className="text-[10px] text-slate-500 dark:text-zinc-400 leading-tight mt-0.5">Mahasiswa JTIK</p>
+                <p className="text-xs font-semibold text-text-primary leading-tight">{currentUser.name}</p>
+                <p className="text-[10px] text-text-secondary leading-tight mt-0.5">Mahasiswa JTIK</p>
               </div>
               <button
                 onClick={() => setShowUserDrop(!showUserDrop)}
@@ -270,12 +270,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* User Actions Dropdown Menu */}
               {showUserDrop && (
-                <div className="absolute right-0 mt-2.5 w-56 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 rounded-2xl shadow-xl z-50 p-2 space-y-1">
+                <div className="absolute right-0 mt-2.5 w-56 bg-bg-secondary border border-border-color-light rounded-2xl shadow-xl z-50 p-2 space-y-1">
                   
                   {/* Account Header */}
-                  <div className="px-3 py-2 border-b border-slate-50 dark:border-zinc-850">
-                    <span className="text-[9px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">Saldo KTM</span>
-                    <h5 className="text-xs font-black text-slate-900 dark:text-white mt-0.5">
+                  <div className="px-3 py-2 border-b border-border-color-light">
+                    <span className="text-[9px] font-bold text-text-muted uppercase tracking-wider block">Saldo KTM</span>
+                    <h5 className="text-xs font-black text-text-primary mt-0.5">
                       {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(currentUser.balance)}
                     </h5>
                   </div>
@@ -287,7 +287,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setShowUserDrop(false);
                     }}
                     className={`w-full flex items-center space-x-2 px-3 py-2 text-xs font-bold rounded-xl transition-all ${
-                      currentView === 'profile' ? 'bg-orange-500 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800'
+                      currentView === 'profile' ? 'bg-orange-500 text-white' : 'text-text-secondary hover:bg-bg-tertiary'
                     }`}
                   >
                     <span>Profil & Transaksi</span>
@@ -300,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setShowUserDrop(false);
                     }}
                     className={`w-full flex items-center space-x-2 px-3 py-2 text-xs font-bold rounded-xl transition-all ${
-                      currentView === 'seller' ? 'bg-orange-500 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800'
+                      currentView === 'seller' ? 'bg-orange-500 text-white' : 'text-text-secondary hover:bg-bg-tertiary'
                     }`}
                   >
                     <span>Dashboard Penjual</span>
@@ -314,7 +314,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setShowUserDrop(false);
                       }}
                       className={`w-full flex items-center space-x-2 px-3 py-2 text-xs font-bold rounded-xl transition-all ${
-                        currentView === 'admin' ? 'bg-orange-500 text-white' : 'text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800'
+                        currentView === 'admin' ? 'bg-orange-500 text-white' : 'text-text-secondary hover:bg-bg-tertiary'
                       }`}
                     >
                       <span>Halaman Admin</span>
@@ -340,7 +340,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex space-x-1">
               <button
                 onClick={onOpenLogin}
-                className="inline-flex items-center space-x-1 px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-750 text-slate-700 dark:text-zinc-200 transition-all cursor-pointer"
+                className="inline-flex items-center space-x-1 px-3 py-2 rounded-xl text-xs font-bold bg-bg-tertiary hover:bg-bg-tertiary/80 text-text-primary transition-all cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline-block">Masuk</span>
