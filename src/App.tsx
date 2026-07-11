@@ -83,7 +83,7 @@ function AppContent() {
   };
 
   if (showSplash) {
-    return <SplashScreen onComplete={() => setShowSplash(false)} />;
+    return <SplashScreen onFinish={() => setShowSplash(false)} />;
   }
 
   return (
